@@ -1,0 +1,72 @@
+@using GuiaOperativaPLSVR.Models
+
+@if (Protocolo is not null)
+{
+    <div class="mapa" role="tree">
+        <strong>Mapa del protocolo</strong>
+        @foreach (var linea in _lineas)
+        {
+            <div class="nodo-mapa @(linea.Actual ? "actual" : "")" style="margin-left:@(linea.Profundidad * 10)px;@(linea.Color is null ? "" : $"color:{linea.Color};font-weight:700")">
+                @linea.Texto
+            </div>
+        }
+    </div>
+}
+
+@code {
+    [Parameter] public Protocolo? Protocolo { get; set; }
+    [Parameter] public string? NodoActual { get; set; }
+
+    private readonly List<LineaMapa> _lineas = [];
+
+    protected override void OnParametersSet()
+    {
+        _lineas.Clear();
+        if (Protocolo is not null)
+            Recorrer(Protocolo.NodoInicial, 0, []);
+    }
+
+    private void Recorrer(string? id, int profundidad, HashSet<string> camino)
+    {
+        if (Protocolo is null || string.IsNullOrWhiteSpace(id) || profundidad > 24)
+            return;
+        if (!camino.Add(id))
+        {
+            _lineas.Add(new LineaMapa(profundidad, $"↺ {id}", false, null));
+            return;
+        }
+
+        var nodo = Protocolo.ObtenerNodo(id);
+        if (nodo is null)
+        {
+            _lineas.Add(new LineaMapa(profundidad, $"¿{id}?", false, null));
+            return;
+        }
+
+        var texto = nodo.EsResolucion
+            ? $"RESOLUCIÓN · {Recortar(nodo.Actuacion)}"
+            : Recortar(nodo.Pregunta);
+        _lineas.Add(new LineaMapa(profundidad, $"{nodo.Id}: {texto}", nodo.Id == NodoActual, null));
+
+        if (nodo.EsResolucion) return;
+
+        if (!string.IsNullOrWhiteSpace(nodo.Si))
+        {
+            _lineas.Add(new LineaMapa(profundidad + 1, "SÍ ↓", false, "#15803d"));
+            Recorrer(nodo.Si, profundidad + 1, new HashSet<string>(camino));
+        }
+        if (!string.IsNullOrWhiteSpace(nodo.No))
+        {
+            _lineas.Add(new LineaMapa(profundidad + 1, "NO ↓", false, "#b91c1c"));
+            Recorrer(nodo.No, profundidad + 1, new HashSet<string>(camino));
+        }
+    }
+
+    private static string Recortar(string? s)
+    {
+        s = (s ?? "").Trim();
+        return s.Length <= 140 ? s : s[..137] + "…";
+    }
+
+    private sealed record LineaMapa(int Profundidad, string Texto, bool Actual, string? Color);
+}

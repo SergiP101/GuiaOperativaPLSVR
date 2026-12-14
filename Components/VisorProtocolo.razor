@@ -1,0 +1,146 @@
+@using GuiaOperativaPLSVR.Models
+
+@if (Protocolo is null)
+{
+    return;
+}
+
+<nav class="breadcrumbs" aria-label="Decisiones tomadas">
+    @for (var i = 0; i < _historial.Count; i++)
+    {
+        var idx = i;
+        var paso = _historial[i];
+        <button type="button" class="crumb @(idx == _historial.Count - 1 ? "gold" : "")" @onclick="() => Retroceder(idx)">
+            @(idx + 1). @paso.Etiqueta
+        </button>
+    }
+</nav>
+
+@if (_nodo is null)
+{
+    <div class="card">
+        <p>No se encontró el nodo inicial del protocolo.</p>
+        <button class="btn btn-gold" @onclick="Reiniciar">Nueva consulta</button>
+    </div>
+    return;
+}
+
+@if (_nodo.EsResolucion)
+{
+    <article class="card resolucion">
+        <span class="cat-chip">@Protocolo.Categoria</span>
+        <h2>@Protocolo.Titulo</h2>
+        <p class="pregunta">Actuación / procedimiento a seguir</p>
+        <p>@_nodo.Actuacion</p>
+        <h3>Base legal completa</h3>
+        <p>@_nodo.BaseLegal</p>
+        <h3>Documentación / diligencias a instruir</h3>
+        <p>@_nodo.Documentacion</p>
+        @if (!string.IsNullOrWhiteSpace(_nodo.ReferenciaNormativa))
+        {
+            <button type="button" class="norma" @onclick="() => _normaAbierta = !_normaAbierta">
+                Referencia normativa
+                <small>@_nodo.ReferenciaNormativa</small>
+            </button>
+        }
+        <button class="btn btn-gold" @onclick="Reiniciar">Reiniciar protocolo</button>
+        <button class="btn btn-ghost" @onclick="NuevaConsulta">Nueva consulta</button>
+        <button class="btn btn-ghost" @onclick="() => _verMapa = !_verMapa">@(_verMapa ? "Ocultar mapa del árbol" : "Ver mapa completo del árbol")</button>
+        @if (_verMapa)
+        {
+            <MapaArbol Protocolo="Protocolo" NodoActual="@_nodo.Id" />
+        }
+    </article>
+}
+else
+{
+    <article class="card">
+        <span class="cat-chip">@Protocolo.Categoria</span>
+        <h2>@Protocolo.Titulo</h2>
+        <p class="pregunta">@_nodo.Pregunta</p>
+        <button type="button" class="norma" @onclick="() => _normaAbierta = !_normaAbierta" aria-expanded="@_normaAbierta">
+            Referencia normativa
+            <small>@_nodo.ReferenciaNormativa</small>
+        </button>
+        @if (_normaAbierta)
+        {
+            <div class="norma-body">@_nodo.ReferenciaNormativa</div>
+        }
+        <div class="binarios">
+            <button type="button" class="btn btn-si" @onclick="() => Decidir(true)">SÍ</button>
+            <button type="button" class="btn btn-no" @onclick="() => Decidir(false)">NO</button>
+        </div>
+        <button class="btn btn-ghost" @onclick="() => _verMapa = !_verMapa">@(_verMapa ? "Ocultar mapa del árbol" : "Ver mapa completo del árbol")</button>
+        @if (_verMapa)
+        {
+            <MapaArbol Protocolo="Protocolo" NodoActual="@_nodo.Id" />
+        }
+    </article>
+}
+
+@code {
+    [Parameter, EditorRequired] public Protocolo Protocolo { get; set; } = default!;
+    [Parameter] public EventCallback OnNuevaConsulta { get; set; }
+
+    private readonly List<PasoHistorial> _historial = [];
+    private NodoDecision? _nodo;
+    private bool _normaAbierta;
+    private bool _verMapa;
+
+    protected override void OnParametersSet()
+    {
+        if (_historial.Count == 0)
+            ReiniciarInterno();
+    }
+
+    private void ReiniciarInterno()
+    {
+        _historial.Clear();
+        _normaAbierta = false;
+        _verMapa = false;
+        var inicial = Protocolo.ObtenerNodo(Protocolo.NodoInicial);
+        _nodo = inicial;
+        _historial.Add(new PasoHistorial
+        {
+            NodoId = inicial?.Id ?? Protocolo.NodoInicial,
+            Etiqueta = "Inicio"
+        });
+    }
+
+    private void Reiniciar() => ReiniciarInterno();
+
+    private async Task NuevaConsulta()
+    {
+        if (OnNuevaConsulta.HasDelegate)
+            await OnNuevaConsulta.InvokeAsync();
+        else
+            ReiniciarInterno();
+    }
+
+    private void Decidir(bool si)
+    {
+        if (_nodo is null) return;
+        var siguienteId = si ? _nodo.Si : _nodo.No;
+        var siguiente = Protocolo.ObtenerNodo(siguienteId);
+        _historial[^1].Decision = si ? "SÍ" : "NO";
+        _historial[^1].Etiqueta = $"{_historial.Count}. {(si ? "SÍ" : "NO")}";
+        if (_historial.Count == 1)
+            _historial[0].Etiqueta = si ? "SÍ" : "NO";
+
+        _nodo = siguiente;
+        _normaAbierta = false;
+        _historial.Add(new PasoHistorial
+        {
+            NodoId = siguiente?.Id ?? siguienteId ?? "",
+            Etiqueta = siguiente is { EsResolucion: true } ? "Resolución" : $"Paso {_historial.Count}"
+        });
+    }
+
+    private void Retroceder(int indice)
+    {
+        if (indice < 0 || indice >= _historial.Count) return;
+        _historial.RemoveRange(indice + 1, _historial.Count - indice - 1);
+        _nodo = Protocolo.ObtenerNodo(_historial[indice].NodoId);
+        _normaAbierta = false;
+    }
+}

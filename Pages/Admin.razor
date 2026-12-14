@@ -1,0 +1,301 @@
+@page "/admin"
+@using GuiaOperativaPLSVR.Models
+@using Microsoft.AspNetCore.Components.Forms
+@inject AdminConfigService Configuracion
+@inject ProtocolosService Protocolos
+@inject GeminiService Gemini
+@inject GitHubPublishService GitHub
+
+<PageTitle>Administración · Guía Operativa PLSVR</PageTitle>
+
+<h2>Panel de administración</h2>
+<p class="hint">Las claves se guardan solo en el localStorage de este navegador. No hay contraseñas en el código fuente.</p>
+
+<section class="card" style="margin-bottom:1rem">
+    <h3 style="margin-top:0">Credenciales locales</h3>
+    <div class="form-grid">
+        <label class="field">API Key de Google Gemini
+            <input type="password" @bind="_form.GeminiApiKey" autocomplete="off" />
+        </label>
+        <label class="field">Modelo Gemini
+            <select @bind="_form.GeminiModel">
+                <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+                <option value="gemini-2.5-pro">gemini-2.5-pro</option>
+            </select>
+        </label>
+        <label class="field">GitHub Personal Access Token
+            <input type="password" @bind="_form.GitHubToken" autocomplete="off" />
+        </label>
+        <label class="field">Usuario de GitHub
+            <input type="text" @bind="_form.GitHubUser" />
+        </label>
+        <label class="field">Nombre del repositorio
+            <input type="text" @bind="_form.GitHubRepo" />
+        </label>
+        <label class="field">Rama
+            <input type="text" @bind="_form.GitHubBranch" />
+        </label>
+        <button class="btn btn-gold" type="button" @onclick="GuardarCredenciales">Guardar en este dispositivo</button>
+    </div>
+    @if (_msgConfig is not null)
+    {
+        <div class="alert ok">@_msgConfig</div>
+    }
+</section>
+
+@if (!_desbloqueado)
+{
+    <p class="hint">Guarde al menos la API Key de Gemini para desbloquear el generador. El token de GitHub se exige solo para publicar.</p>
+}
+else
+{
+
+<section class="card" style="margin-bottom:1rem">
+    <h3 style="margin-top:0">Generador automático desde normativa</h3>
+    <div class="form-grid">
+        <label class="field">Título del protocolo
+            <input type="text" @bind="_titulo" />
+        </label>
+        <label class="field">Categoría
+            <input type="text" @bind="_categoria" list="cats" />
+            <datalist id="cats">
+                <option value="Tráfico" />
+                <option value="Seguridad Ciudadana" />
+                <option value="Ordenanzas Municipales de San Vicente del Raspeig" />
+                <option value="Menores" />
+                <option value="Violencia de género" />
+            </datalist>
+        </label>
+        <label class="field">Texto de la ley, ordenanza, circular o instrucción
+            <textarea @bind="_normativa"></textarea>
+        </label>
+        <label class="field">Cargar archivo .txt o .md
+            <InputFile OnChange="CargarArchivo" accept=".txt,.md,text/plain" />
+        </label>
+        <button class="btn btn-gold" type="button" disabled="@_generando" @onclick="Generar">
+            @(_generando ? "Generando…" : "Generar flujograma con IA")
+        </button>
+    </div>
+    @if (_error is not null)
+    {
+        <div class="alert">@_error</div>
+    }
+</section>
+
+@if (_borrador is not null)
+{
+    <section class="card" style="margin-bottom:1rem">
+        <h3 style="margin-top:0">Vista previa y edición</h3>
+        <div class="form-grid">
+            <label class="field">Id
+                <input @bind="_borrador.Id" />
+            </label>
+            <label class="field">Título
+                <input @bind="_borrador.Titulo" />
+            </label>
+            <label class="field">Categoría
+                <input @bind="_borrador.Categoria" />
+            </label>
+            <label class="field">Palabras clave (coma)
+                <input @bind="_keywords" @bind:after="AplicarKeywords" />
+            </label>
+        </div>
+        @foreach (var nodo in _borrador.Nodos)
+        {
+            <div class="card" style="margin-top:0.7rem;box-shadow:none">
+                <strong>@nodo.Id</strong> · @nodo.Tipo
+                @if (!nodo.EsResolucion)
+                {
+                    <label class="field">Pregunta
+                        <textarea @bind="nodo.Pregunta" style="min-height:90px"></textarea>
+                    </label>
+                    <label class="field">Referencia normativa
+                        <input @bind="nodo.ReferenciaNormativa" />
+                    </label>
+                    <label class="field">Nodo SÍ
+                        <input @bind="nodo.Si" />
+                    </label>
+                    <label class="field">Nodo NO
+                        <input @bind="nodo.No" />
+                    </label>
+                }
+                else
+                {
+                    <label class="field">Actuación
+                        <textarea @bind="nodo.Actuacion"></textarea>
+                    </label>
+                    <label class="field">Base legal
+                        <textarea @bind="nodo.BaseLegal"></textarea>
+                    </label>
+                    <label class="field">Documentación
+                        <textarea @bind="nodo.Documentacion"></textarea>
+                    </label>
+                    <label class="field">Referencia normativa
+                        <input @bind="nodo.ReferenciaNormativa" />
+                    </label>
+                }
+            </div>
+        }
+        <button class="btn btn-gold" type="button" @onclick="ProbarEnVivo">Probar en vivo</button>
+        <button class="btn btn-ghost" type="button" disabled="@_publicando" @onclick="PublicarBorrador">
+            @(_publicando ? "Publicando…" : "Publicar protocolo en GitHub")
+        </button>
+        @if (_probar)
+        {
+            <div style="margin-top:1rem">
+                <VisorProtocolo Protocolo="_borrador" @key="_borrador.Id" />
+            </div>
+        }
+    </section>
+}
+
+<section class="card">
+    <h3 style="margin-top:0">Protocolos publicados en la app</h3>
+    <div class="lista-admin">
+        @foreach (var p in Protocolos.Protocolos.ToList())
+        {
+            <div class="row">
+                <div>
+                    <span class="cat-chip">@p.Categoria</span>
+                    <strong>@p.Titulo</strong>
+                </div>
+                <div>
+                    <button class="btn btn-ghost" style="width:auto;min-height:44px;padding:0 0.8rem" type="button" @onclick="() => Editar(p)">Editar</button>
+                    <button class="btn btn-no" style="width:auto;min-height:44px;padding:0 0.8rem;font-size:0.85rem" type="button" @onclick="() => Eliminar(p.Id)">Eliminar</button>
+                </div>
+            </div>
+        }
+    </div>
+    <button class="btn btn-gold" type="button" disabled="@_publicando" @onclick="PublicarCatalogo">
+        Publicar listado actual en GitHub
+    </button>
+    @if (_msgPub is not null)
+    {
+        <div class="alert ok">@_msgPub</div>
+    }
+</section>
+}
+
+@code {
+    private AdminConfig _form = new();
+    private bool _desbloqueado;
+    private string? _msgConfig;
+    private string? _error;
+    private string? _msgPub;
+    private string _titulo = "";
+    private string _categoria = "Seguridad Ciudadana";
+    private string _normativa = "";
+    private string _keywords = "";
+    private bool _generando;
+    private bool _publicando;
+    private bool _probar;
+    private Protocolo? _borrador;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await Configuracion.CargarAsync();
+        await Protocolos.CargarAsync();
+        _form = new AdminConfig
+        {
+            GeminiApiKey = Configuracion.Config.GeminiApiKey,
+            GeminiModel = Configuracion.Config.GeminiModel,
+            GitHubToken = Configuracion.Config.GitHubToken,
+            GitHubUser = Configuracion.Config.GitHubUser,
+            GitHubRepo = Configuracion.Config.GitHubRepo,
+            GitHubBranch = string.IsNullOrWhiteSpace(Configuracion.Config.GitHubBranch) ? "main" : Configuracion.Config.GitHubBranch
+        };
+        _desbloqueado = _form.TieneCredencialesGemini;
+    }
+
+    private async Task GuardarCredenciales()
+    {
+        await Configuracion.GuardarAsync(_form);
+        _desbloqueado = _form.TieneCredencialesGemini;
+        _msgConfig = "Credenciales guardadas en localStorage de este navegador.";
+    }
+
+    private async Task CargarArchivo(InputFileChangeEventArgs e)
+    {
+        var file = e.File;
+        await using var stream = file.OpenReadStream(2_000_000);
+        using var reader = new StreamReader(stream);
+        _normativa = await reader.ReadToEndAsync();
+    }
+
+    private async Task Generar()
+    {
+        _error = null;
+        _generando = true;
+        try
+        {
+            _borrador = await Gemini.GenerarProtocoloAsync(_form, _titulo, _categoria, _normativa);
+            _keywords = string.Join(", ", _borrador.PalabrasClave);
+            _probar = false;
+        }
+        catch (Exception ex)
+        {
+            _error = ex.Message;
+        }
+        finally
+        {
+            _generando = false;
+        }
+    }
+
+    private void AplicarKeywords()
+    {
+        if (_borrador is null) return;
+        _borrador.PalabrasClave = _keywords
+            .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+            .ToList();
+    }
+
+    private void ProbarEnVivo() => _probar = true;
+
+    private void Editar(Protocolo p)
+    {
+        _borrador = p;
+        _keywords = string.Join(", ", p.PalabrasClave);
+        _probar = false;
+        _titulo = p.Titulo;
+        _categoria = p.Categoria;
+    }
+
+    private async Task Eliminar(string id)
+    {
+        Protocolos.Eliminar(id);
+        if (_borrador?.Id == id) _borrador = null;
+        await Task.CompletedTask;
+    }
+
+    private async Task PublicarBorrador()
+    {
+        if (_borrador is null) return;
+        AplicarKeywords();
+        Protocolos.Upsert(_borrador);
+        await PublicarCatalogo($"Añade o actualiza protocolo {_borrador.Titulo}");
+    }
+
+    private async Task PublicarCatalogo() =>
+        await PublicarCatalogo("Actualiza protocolos.json de la Guía Operativa PLSVR");
+
+    private async Task PublicarCatalogo(string mensaje)
+    {
+        _error = null;
+        _msgPub = null;
+        _publicando = true;
+        try
+        {
+            await GitHub.PublicarCatalogoAsync(_form, Protocolos.SerializarCatalogo(), mensaje);
+            _msgPub = "Publicado en GitHub. Tras el despliegue de Pages, todos los usuarios verán el listado actualizado.";
+        }
+        catch (Exception ex)
+        {
+            _error = ex.Message;
+        }
+        finally
+        {
+            _publicando = false;
+        }
+    }
+}

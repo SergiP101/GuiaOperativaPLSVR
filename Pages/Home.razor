@@ -1,0 +1,90 @@
+﻿@page "/"
+@using GuiaOperativaPLSVR.Models
+@inject ProtocolosService Protocolos
+@implements IDisposable
+
+<PageTitle>Guía Operativa · Policía Local San Vicente del Raspeig</PageTitle>
+
+@if (_protocolo is null)
+{
+    <section class="search-block">
+        <label class="search-label" for="buscador">Buscar protocolo</label>
+        <div class="search-wrap">
+            <input id="buscador"
+                   class="search-input"
+                   placeholder="Título, categoría, palabra clave o artículo…"
+                   autocomplete="off"
+                   @bind="_consulta"
+                   @bind:event="oninput"
+                   @onfocus="() => _abierto = true"
+                   @onblur="CerrarLuego" />
+            @if (_abierto)
+            {
+                <div class="dropdown" role="listbox">
+                    @foreach (var p in Resultados)
+                    {
+                        <button type="button" role="option" @mousedown:preventDefault @onclick="() => Seleccionar(p)">
+                            <span class="cat-chip">@p.Categoria</span>
+                            <strong>@p.Titulo</strong>
+                            <div class="hint">@string.Join(" · ", p.Articulos.Take(3))</div>
+                        </button>
+                    }
+                    @if (!Resultados.Any())
+                    {
+                        <button type="button" disabled>Sin coincidencias</button>
+                    }
+                </div>
+            }
+        </div>
+        <p class="hint">Toque la barra para ver todos los protocolos. Pensado para consulta rápida en patrulla.</p>
+    </section>
+}
+else
+{
+    <VisorProtocolo Protocolo="_protocolo" OnNuevaConsulta="CerrarProtocolo" @key="_protocolo.Id" />
+}
+
+@code {
+    private string _consulta = "";
+    private bool _abierto;
+    private Protocolo? _protocolo;
+    private CancellationTokenSource? _blurCts;
+
+    private IEnumerable<Protocolo> Resultados => Protocolos.Buscar(_consulta);
+
+    protected override async Task OnInitializedAsync()
+    {
+        await Protocolos.CargarAsync();
+    }
+
+    private void Seleccionar(Protocolo p)
+    {
+        _protocolo = p;
+        _abierto = false;
+        _consulta = p.Titulo;
+    }
+
+    private void CerrarProtocolo()
+    {
+        _protocolo = null;
+        _consulta = "";
+        _abierto = true;
+    }
+
+    private async Task CerrarLuego()
+    {
+        _blurCts?.Cancel();
+        _blurCts = new CancellationTokenSource();
+        try
+        {
+            await Task.Delay(180, _blurCts.Token);
+            _abierto = false;
+            StateHasChanged();
+        }
+        catch (TaskCanceledException)
+        {
+        }
+    }
+
+    public void Dispose() => _blurCts?.Cancel();
+}

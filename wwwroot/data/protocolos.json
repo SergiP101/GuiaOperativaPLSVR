@@ -1,0 +1,444 @@
+{
+  "protocolos": [
+    {
+      "id": "identificacion-cacheo-via-publica",
+      "titulo": "Identificación y cacheo superficial en vía pública",
+      "categoria": "Seguridad Ciudadana",
+      "palabrasClave": [
+        "identificación",
+        "cacheo",
+        "registro corporal",
+        "vía pública",
+        "LOPSC",
+        "art. 16",
+        "art. 20",
+        "LECrim",
+        "diligencias",
+        "traslado a dependencias"
+      ],
+      "articulos": [
+        "LO 4/2015 art. 16",
+        "LO 4/2015 art. 20",
+        "LO 4/2015 art. 16.2",
+        "LO 4/2015 art. 16.3",
+        "LECrim arts. 282, 770 y 779",
+        "CE art. 18.2"
+      ],
+      "nodoInicial": "n1",
+      "nodos": [
+        {
+          "id": "n1",
+          "tipo": "pregunta",
+          "pregunta": "¿Concurren indicios de que la persona ha participado en una infracción, o es precisa su identificación para el ejercicio de las funciones de protección de la seguridad ciudadana?",
+          "referenciaNormativa": "LO 4/2015, art. 16.1",
+          "si": "n2",
+          "no": "n10"
+        },
+        {
+          "id": "n2",
+          "tipo": "pregunta",
+          "pregunta": "¿Puede practicarse la identificación de forma inmediata en el lugar, mediante exhibición de documento oficial (DNI, NIE, pasaporte o permiso de conducir) o por otros medios, incluida la vía telemática?",
+          "referenciaNormativa": "LO 4/2015, art. 16.1 y 16.2",
+          "si": "n3",
+          "no": "n6"
+        },
+        {
+          "id": "n3",
+          "tipo": "pregunta",
+          "pregunta": "¿La persona se identifica correctamente y el documento exhibido parece auténtico, vigente y coincidente con el portador?",
+          "referenciaNormativa": "LO 4/2015, art. 16.1",
+          "si": "n4",
+          "no": "n5"
+        },
+        {
+          "id": "n4",
+          "tipo": "pregunta",
+          "pregunta": "¿Existen indicios racionales de que porta instrumentos, objetos, pruebas de la infracción o efectos delictivos que justifiquen un registro corporal superficial y exterior, de la ropa y de los efectos personales?",
+          "referenciaNormativa": "LO 4/2015, art. 20.1 y 20.2; CE art. 18.2; LECrim arts. 282 y 770",
+          "si": "r-cacheo",
+          "no": "r-id-ok"
+        },
+        {
+          "id": "n5",
+          "tipo": "pregunta",
+          "pregunta": "¿Los datos son insuficientes, el documento es falso o sospechoso, o se niega a identificarse, resultando necesario el traslado a las dependencias policiales más próximas para su identificación?",
+          "referenciaNormativa": "LO 4/2015, art. 16.2",
+          "si": "r-traslado",
+          "no": "r-nuevo-intento"
+        },
+        {
+          "id": "n6",
+          "tipo": "pregunta",
+          "pregunta": "¿El traslado a dependencias es el medio menos restrictivo y necesario porque no es posible la identificación por cualquier medio, incluida la telemática o la comparecencia de persona que acredite de forma indubitada?",
+          "referenciaNormativa": "LO 4/2015, art. 16.2",
+          "si": "n7",
+          "no": "n8"
+        },
+        {
+          "id": "n7",
+          "tipo": "pregunta",
+          "pregunta": "¿Se informa a la persona de los motivos del requerimiento y del traslado, se practicará solo el tiempo imprescindible (máximo 6 horas) y se dejará constancia en el libro-registro?",
+          "referenciaNormativa": "LO 4/2015, art. 16.2 y 16.3",
+          "si": "r-traslado-ok",
+          "no": "r-traslado-garantias"
+        },
+        {
+          "id": "n8",
+          "tipo": "pregunta",
+          "pregunta": "¿Puede completarse la identificación in situ (consulta a bases de datos, testigos, medios telemáticos o acompañante que acredite la identidad)?",
+          "referenciaNormativa": "LO 4/2015, art. 16.1 y 16.2",
+          "si": "n4",
+          "no": "r-traslado"
+        },
+        {
+          "id": "n10",
+          "tipo": "pregunta",
+          "pregunta": "¿Se trata de un control de identificación en vías, lugares, establecimientos públicos o de espectáculos, justificado por razones de seguridad ciudadana?",
+          "referenciaNormativa": "LO 4/2015, art. 16.1 en relación con las facultades de control y prevención",
+          "si": "n11",
+          "no": "n13"
+        },
+        {
+          "id": "n11",
+          "tipo": "pregunta",
+          "pregunta": "¿El control está motivado (evento, concentración, zona de especial incidencia) y se realiza de forma no discriminatoria, sin más restricción que la imprescindible?",
+          "referenciaNormativa": "LO 4/2015, arts. 16.1 y 16.4; principios del art. 16.1 párrafo segundo",
+          "si": "n12",
+          "no": "r-no-base"
+        },
+        {
+          "id": "n12",
+          "tipo": "pregunta",
+          "pregunta": "¿Identificada la persona, concurren además indicios racionales para un cacheo superficial exterior de ropa y efectos (no un registro corporal integral)?",
+          "referenciaNormativa": "LO 4/2015, art. 20.1, 20.2 y 20.3 (mismo sexo, dignidad y mínima lesividad)",
+          "si": "r-cacheo",
+          "no": "r-id-control-ok"
+        },
+        {
+          "id": "n13",
+          "tipo": "pregunta",
+          "pregunta": "¿Existe otra habilitación legal distinta (investigación penal, control de tráfico, requerimiento judicial o auxilio a otra autoridad)?",
+          "referenciaNormativa": "LECrim arts. 282, 770 y 779; normativa sectorial aplicable",
+          "si": "n14",
+          "no": "r-no-requerir"
+        },
+        {
+          "id": "n14",
+          "tipo": "pregunta",
+          "pregunta": "¿La actuación se limitará a lo estrictamente necesario, se respetará la dignidad de la persona y se documentará el motivo y el resultado?",
+          "referenciaNormativa": "LO 4/2015, art. 16.4 y art. 20.3; LECrim art. 282",
+          "si": "r-otra-habilitacion",
+          "no": "r-limitar-actuacion"
+        },
+        {
+          "id": "r-cacheo",
+          "tipo": "resolucion",
+          "referenciaNormativa": "LO 4/2015, art. 20",
+          "actuacion": "Practicar cacheo superficial y exterior de la ropa y de los efectos personales, en vía pública o lugar donde se halle la persona. Lo realizará un agente del mismo sexo, salvo urgencia que lo impida, respetando los principios de idoneidad, necesidad y proporcionalidad. No se trata de un registro corporal integral. Si aparecen indicios de delito, asegurar efectos, informar de derechos y continuar por LECrim. Si solo hay infracción administrativa, intervenir efectos conforme a LOPSC y ordenanzas aplicables.",
+          "baseLegal": "Ley Orgánica 4/2015, de 30 de marzo, de protección de la seguridad ciudadana, artículo 20 (registros corporales superficiales externos); artículos 16.1 y 16.4 LOPSC; artículo 18.2 de la Constitución Española (inviolabilidad del domicilio; el cacheo en vía pública no equivale a entrada domiciliaria); Ley de Enjuiciamiento Criminal, artículos 282, 770 y 779 si hay indicios de ilícito penal.",
+          "documentacion": "Anotación en el talonario/acta o diligencia de identificación y cacheo: hora, lugar, motivo, indicios, agente actuante, resultado (negativo/positivo), efectos intervenidos y destino. Si hay detención o imputación, atestado y lectura de derechos. Si hay sanción administrativa, boletín e inventario de efectos. Dejar constancia si el cacheo no pudo ser realizado por agente del mismo sexo y la causa."
+        },
+        {
+          "id": "r-id-ok",
+          "tipo": "resolucion",
+          "referenciaNormativa": "LO 4/2015, art. 16.1",
+          "actuacion": "Dar por cumplida la identificación en vía pública. No practicar cacheo. Informar brevemente del motivo del requerimiento si se solicita. Finalizar la actuación de forma educada y proporcional, salvo que surjan nuevos indicios.",
+          "baseLegal": "LO 4/2015, artículo 16.1: los agentes pueden requerir la identificación cuando existan indicios de infracción o sea preciso para el ejercicio de las funciones de protección de la seguridad ciudadana. El cacheo del art. 20 exige indicios racionales adicionales; no procede de forma automática tras identificar.",
+          "documentacion": "Si el requerimiento fue rutinario y sin incidencias, no es preceptiva diligencia. Si hubo denuncia, queja, uso de medios o se anticipa reclamación, dejar nota operativa: identidad, lugar, hora y motivo. En controles masivos, seguir el protocolo de registro del dispositivo."
+        },
+        {
+          "id": "r-traslado",
+          "tipo": "resolucion",
+          "referenciaNormativa": "LO 4/2015, art. 16.2 y 16.3",
+          "actuacion": "Trasladar a la persona a las dependencias policiales más próximas para su identificación, por el tiempo estrictamente necesario y nunca más de 6 horas. Informar de los motivos. No tiene naturaleza de detención penal, pero se adoptarán las medidas de seguridad indispensables. Facilitar que avise a persona de su confianza. Identificada, poner fin de inmediato a la retención.",
+          "baseLegal": "LO 4/2015, artículo 16.2 (traslado cuando no es posible la identificación por cualquier medio, incluida la telemática) y 16.3 (plazo máximo de 6 horas, libro-registro, carácter no detentivo salvo que concurrentemente exista detención por LECrim).",
+          "documentacion": "Libro-registro de identificaciones del art. 16.3: datos de la persona, motivos, hora de inicio y fin, agentes, resultado. Diligencia de traslado. Si aparece ilícito penal, atestado y, en su caso, detención con derechos del art. 520 LECrim."
+        },
+        {
+          "id": "r-traslado-ok",
+          "tipo": "resolucion",
+          "referenciaNormativa": "LO 4/2015, art. 16.2 y 16.3",
+          "actuacion": "Ejecutar el traslado con las garantías ya comprobadas: información de motivos, mínimo tiempo, máximo 6 horas, constancia registral y cese inmediato al lograr la identificación. Evitar esposar salvo riesgo objetivo. Separar de detenidos penales si es solo identificación administrativa.",
+          "baseLegal": "LO 4/2015, artículos 16.2 y 16.3; principios de proporcionalidad del art. 16.4.",
+          "documentacion": "Libro-registro art. 16.3, diligencia de traslado e identificación, y, si procede, boletín sancionador o atestado."
+        },
+        {
+          "id": "r-traslado-garantias",
+          "tipo": "resolucion",
+          "referenciaNormativa": "LO 4/2015, art. 16.3 y 16.4",
+          "actuacion": "Antes o al iniciar el traslado: informar verbalmente y con claridad del motivo, del carácter de la medida y del derecho a que conste en el registro. No superar 6 horas. Si aún no se ha abierto el libro-registro, abrirlo al llegar. Corregir cualquier omisión de información. Si la persona es menor, comunicar de inmediato a quienes ejerzan la patria potestad o tutela, salvo que sea inconveniente para el menor.",
+          "baseLegal": "LO 4/2015, artículos 16.3 y 16.4; protección reforzada de menores y personas vulnerables.",
+          "documentacion": "Libro-registro completo, diligencia haciendo constar la información prestada (aunque se hubiera omitido inicialmente) y las horas exactas."
+        },
+        {
+          "id": "r-nuevo-intento",
+          "tipo": "resolucion",
+          "referenciaNormativa": "LO 4/2015, art. 16.1",
+          "actuacion": "Insistir en la identificación en el lugar con medios menos restrictivos: otra consulta a bases, lectura de CHIP/MRZ, requerir otro documento, o persona que acredite. Solo si fracasa se valorará el art. 16.2.",
+          "baseLegal": "LO 4/2015, artículo 16.1 y 16.2 (el traslado es subsidiario).",
+          "documentacion": "Nota operativa del intento y, si finalmente hay traslado, libro-registro."
+        },
+        {
+          "id": "r-id-control-ok",
+          "tipo": "resolucion",
+          "referenciaNormativa": "LO 4/2015, art. 16.1",
+          "actuacion": "Finalizar el control de identificación sin cacheo. Agradecer la colaboración. Si el dispositivo continúa, no reiterar identificaciones a la misma persona sin nuevo motivo.",
+          "baseLegal": "LO 4/2015, artículo 16.1 y principio de proporcionalidad del art. 16.4.",
+          "documentacion": "Según el dispositivo: listado de identificaciones del control o nada si no hay incidencia."
+        },
+        {
+          "id": "r-no-base",
+          "tipo": "resolucion",
+          "referenciaNormativa": "LO 4/2015, art. 16.1 y 16.4",
+          "actuacion": "No practicar identificación genérica ni cacheo. Reconducir el dispositivo o la parada a un motivo concreto, objetivo y no discriminatorio. Si no existe, cesar la actuación.",
+          "baseLegal": "LO 4/2015, artículos 16.1 y 16.4: las facultades se ejercerán cuando sea precisa la identificación y con el menor impacto. Evitar perfiles étnicos o controles arbitrarios.",
+          "documentacion": "Si se interrumpió a la persona, breve nota del cese y del motivo inicial revisado, por si hay queja."
+        },
+        {
+          "id": "r-no-requerir",
+          "tipo": "resolucion",
+          "referenciaNormativa": "LO 4/2015, art. 16.1",
+          "actuacion": "No exigir identificación ni cacheo. Puede informarse o requerirse por otras vías de policía administrativa (ordenanzas de San Vicente del Raspeig) solo si hay infracción típica independiente.",
+          "baseLegal": "Sin cobertura del art. 16.1 LOPSC no cabe el requerimiento de identificación por seguridad ciudadana. El cacheo del art. 20 tampoco procede.",
+          "documentacion": "No instruir diligencias de identificación. Si hay otra infracción municipal, boletín específico de la ordenanza."
+        },
+        {
+          "id": "r-otra-habilitacion",
+          "tipo": "resolucion",
+          "referenciaNormativa": "LECrim art. 282; normativa sectorial",
+          "actuacion": "Actuar por el título habilitante concreto (atestado, control de tráfico, auxilio judicial). Aplicar las garantías propias de esa vía. No mezclar un cacheo LOPSC si en realidad se está en investigación penal: seguir LECrim y, si hay detención, art. 520.",
+          "baseLegal": "LECrim artículos 282, 770 y 779; LSV si es tráfico; mandamiento judicial si lo hay.",
+          "documentacion": "Atestado, boletín de tráfico o diligencias según el marco. No usar el libro-registro del art. 16.3 como sustituto de un atestado penal."
+        },
+        {
+          "id": "r-limitar-actuacion",
+          "tipo": "resolucion",
+          "referenciaNormativa": "LO 4/2015, art. 16.4 y art. 20.3",
+          "actuacion": "Reducir de inmediato la intensidad: no cachear si no hay indicios, no retener, documentar el motivo real y, si procede, recabar autorización o pasar a la vía penal correcta. Priorizar dignidad, mismo sexo en registros y mínima lesividad.",
+          "baseLegal": "LO 4/2015, artículos 16.4 y 20.3.",
+          "documentacion": "Diligencia de corrección de la actuación y, si hubo afección de derechos, informe al mando."
+        }
+      ]
+    },
+    {
+      "id": "prueba-deteccion-alcoholica-conductores",
+      "titulo": "Prueba de detección alcohólica en conductores",
+      "categoria": "Tráfico",
+      "palabrasClave": [
+        "alcoholemia",
+        "etilómetro",
+        "aire espirado",
+        "tasa",
+        "379.2",
+        "seguridad vial",
+        "RGCirc",
+        "control preventivo",
+        "contraste",
+        "sangre"
+      ],
+      "articulos": [
+        "LSV art. 14 y 21",
+        "RGCirc arts. 20 a 25",
+        "CP art. 379.2",
+        "CP art. 383",
+        "RGCirc art. 20 tasas",
+        "RGCirc art. 21 obligación"
+      ],
+      "nodoInicial": "a1",
+      "nodos": [
+        {
+          "id": "a1",
+          "tipo": "pregunta",
+          "pregunta": "¿La persona es conductor de un vehículo (o hay indicios racionales de que lo ha sido) y está obligado a someterse a las pruebas por control preventivo, accidente, infracción o signos de ingestión de alcohol u otras drogas?",
+          "referenciaNormativa": "LSV art. 14 y 21; RGCirc arts. 20 y 21",
+          "si": "a2",
+          "no": "a12"
+        },
+        {
+          "id": "a2",
+          "tipo": "pregunta",
+          "pregunta": "¿Procede iniciar la detección con prueba de aire espirado mediante dispositivo de screening (etilómetro de indicios) en el lugar del control o del hecho?",
+          "referenciaNormativa": "RGCirc arts. 21 y 22",
+          "si": "a3",
+          "no": "a8"
+        },
+        {
+          "id": "a3",
+          "tipo": "pregunta",
+          "pregunta": "¿El screening es positivo respecto de las tasas vigentes, o pese a resultado bajo hay signos evidentes de ingestión o se trata de accidente/infracción que exige confirmación?",
+          "referenciaNormativa": "RGCirc art. 20 (tasas 0,25 mg/l aire general; 0,15 mg/l noveles y profesionales) y arts. 21-22",
+          "si": "a4",
+          "no": "a6"
+        },
+        {
+          "id": "a4",
+          "tipo": "pregunta",
+          "pregunta": "¿Se practica la prueba de confirmación con etilómetro evidencial, informando del procedimiento, de la segunda medición y del derecho a contraste (sangre u otros análisis)?",
+          "referenciaNormativa": "RGCirc arts. 22 y 23; LSV art. 21",
+          "si": "a5",
+          "no": "r-practicar-evidencial"
+        },
+        {
+          "id": "a5",
+          "tipo": "pregunta",
+          "pregunta": "¿La tasa evidencial (la menor de las mediciones válidas, según protocolo metrológico) es igual o superior a 0,60 mg/l en aire espirado (o 1,2 g/l en sangre), umbral indiciario del delito del art. 379.2 CP?",
+          "referenciaNormativa": "Código Penal art. 379.2; RGCirc art. 20",
+          "si": "r-delito-379",
+          "no": "a5b"
+        },
+        {
+          "id": "a5b",
+          "tipo": "pregunta",
+          "pregunta": "¿La tasa evidencial supera las tasas administrativas (0,25 mg/l aire o 0,50 g/l sangre con carácter general; 0,15 mg/l o 0,30 g/l para noveles y profesionales) sin alcanzar 0,60 mg/l?",
+          "referenciaNormativa": "RGCirc art. 20; LSV art. 14 y anexo de infracciones",
+          "si": "r-infraccion-admin",
+          "no": "r-negativo-evidencial"
+        },
+        {
+          "id": "a6",
+          "tipo": "pregunta",
+          "pregunta": "¿Pese al screening negativo hay signos evidentes, accidente con víctimas, o indicios de otras drogas que aconsejen prueba de contraste, evidencial o análisis de sangre/orina/saliva?",
+          "referenciaNormativa": "RGCirc arts. 21, 24 y 25; LSV art. 14 y 21",
+          "si": "r-sangre-signos",
+          "no": "r-negativo-libre"
+        },
+        {
+          "id": "a8",
+          "tipo": "pregunta",
+          "pregunta": "¿El conductor no puede o no realiza correctamente el aire espirado (lesiones, estado, imposibilidad) y procede prueba de sangre u otros análisis clínicos?",
+          "referenciaNormativa": "RGCirc art. 25; LSV art. 21",
+          "si": "a9",
+          "no": "a10"
+        },
+        {
+          "id": "a9",
+          "tipo": "pregunta",
+          "pregunta": "¿Se ha informado de que la extracción la realizará personal sanitario, de las consecuencias de la negativa (infracción muy grave LSV y, si hay obligación, posible art. 383 CP) y se garantiza cadena de custodia?",
+          "referenciaNormativa": "RGCirc art. 25; LSV art. 21; CP art. 383",
+          "si": "r-sangre",
+          "no": "r-informar-sangre"
+        },
+        {
+          "id": "a10",
+          "tipo": "pregunta",
+          "pregunta": "¿La persona se niega a someterse a las pruebas de detección alcohólica legalmente exigibles?",
+          "referenciaNormativa": "LSV art. 21; CP art. 383; RGCirc art. 21",
+          "si": "r-negativa",
+          "no": "r-practicar-evidencial"
+        },
+        {
+          "id": "a12",
+          "tipo": "pregunta",
+          "pregunta": "¿Hay indicios de que, aunque se presente como peatón o pasajero, sí condujo (llaves, posición en el asiento, testigos, accidente reciente) y existe control, accidente o infracción?",
+          "referenciaNormativa": "LSV art. 14 y 21; RGCirc art. 21 (sujeto obligado: conductor)",
+          "si": "a2",
+          "no": "a13"
+        },
+        {
+          "id": "a13",
+          "tipo": "pregunta",
+          "pregunta": "¿Está en un control preventivo debidamente establecido y es conductor de vehículo a motor, ciclomotor o de los sujetos a los que la LSV impone la obligación?",
+          "referenciaNormativa": "RGCirc art. 21; LSV art. 14 y 21",
+          "si": "a2",
+          "no": "a14"
+        },
+        {
+          "id": "a14",
+          "tipo": "pregunta",
+          "pregunta": "¿Conduce ciclo, VMP u otra categoría con régimen específico (tasas, ordenanza municipal de San Vicente del Raspeig o LSV) que permita o imponga prueba?",
+          "referenciaNormativa": "LSV (conductor y vehículo); RGCirc art. 20-21; ordenanzas municipales de movilidad de San Vicente del Raspeig",
+          "si": "r-regimen-especifico",
+          "no": "r-no-obligacion"
+        },
+        {
+          "id": "r-delito-379",
+          "tipo": "resolucion",
+          "referenciaNormativa": "CP art. 379.2",
+          "actuacion": "Instruir atestado por delito contra la seguridad vial. Informar de derechos (art. 520 LECrim) si hay detención. Inmovilizar el vehículo cuando proceda. Ofrecer prueba de contraste. Custodiar tickets del etilómetro evidencial, segunda medición y comprobaciones. No tramitar en paralelo como mera sanción administrativa por los mismos hechos de tasa delictiva. Si hay lesiones u otros delitos, acumular.",
+          "baseLegal": "Código Penal, artículo 379.2 (conducir con tasa de alcohol superior a 0,60 mg/l en aire o 1,2 g/l en sangre, o bajo la influencia). LSV arts. 14 y 21; RGCirc arts. 20 a 25; LECrim (atestado). La negativa a las pruebas, si hay obligación, puede integrar el art. 383 CP.",
+          "documentacion": "Atestado: diligencia de identificación, de pruebas (screening, evidencial, horas, series del aparato, verificaciones, tickets), de información de contraste, de estado psicofísico, de inmovilización y depósito, lectura de derechos, y oficio al juzgado de guardia. Solicitud de análisis de contraste si se pide."
+        },
+        {
+          "id": "r-infraccion-admin",
+          "tipo": "resolucion",
+          "referenciaNormativa": "RGCirc art. 20; LSV art. 14",
+          "actuacion": "Instruir boletín de denuncia por infracción a la tasa permitida. Informar del derecho a contraste. Inmovilizar el vehículo si no hay conductor alternativo habilitado o si la seguridad vial lo exige. No permitir la continuación de la marcha en condiciones de riesgo. Si la tasa se aproxima a 0,60 mg/l, extremar la comprobación metrológica antes de descartar vía penal.",
+          "baseLegal": "RGCirc artículo 20 (tasas); LSV artículos 14 (tasas y sustancias) y 21 (obligación de someterse a pruebas); régimen sancionador de la LSV (infracción muy grave en tasas y negativas).",
+          "documentacion": "Boletín de denuncia, tickets evidenciales, diligencia de pruebas, ofrecimiento de contraste, diligencia de inmovilización/depósito si procede, y notificación al titular."
+        },
+        {
+          "id": "r-negativo-evidencial",
+          "tipo": "resolucion",
+          "referenciaNormativa": "RGCirc arts. 20 y 22",
+          "actuacion": "Si la confirmación está por debajo de las tasas administrativas y no hay influencia (signos, sustancias, otros ilícitos), permitir la continuación de la marcha. Si hay signos de influencia pese a tasa baja, valorar otras drogas (saliva) o delito del 379.2 en su modalidad de influencia.",
+          "baseLegal": "RGCirc artículos 20 y 22; CP art. 379.2 (también sanciona conducir bajo la influencia, no solo por tasa).",
+          "documentacion": "Diligencia de resultado negativo o inferior a tasa. Si hay control preventivo, estadística del dispositivo. Si hay accidente, mantener atestado por el resto de hechos."
+        },
+        {
+          "id": "r-practicar-evidencial",
+          "tipo": "resolucion",
+          "referenciaNormativa": "RGCirc arts. 22 y 23",
+          "actuacion": "Practicar sin demora el etilómetro evidencial: información previa, tiempo de espera si procede, dos mediciones, tickets y ofrecimiento de contraste. No dar por cerrada la actuación solo con el screening positivo.",
+          "baseLegal": "RGCirc artículos 22 y 23 (práctica de las pruebas); LSV art. 21.",
+          "documentacion": "Diligencia de paso a evidencial y posterior incorporación de tickets."
+        },
+        {
+          "id": "r-sangre-signos",
+          "tipo": "resolucion",
+          "referenciaNormativa": "RGCirc arts. 21, 24 y 25",
+          "actuacion": "Trasladar a centro sanitario para análisis de sangre y, si procede, otras sustancias. Recabar consentimiento informado o hacer constar la negativa. Cadena de custodia. En accidente con víctimas, coordinar con el atestado y con el personal facultativo. Valorar simultáneamente prueba de drogas por saliva si hay indicios.",
+          "baseLegal": "RGCirc artículos 21, 24 y 25; LSV arts. 14 y 21.",
+          "documentacion": "Oficio al centro sanitario, acta de cadena de custodia, diligencia de signos observados, y atestado o boletín según resultado."
+        },
+        {
+          "id": "r-negativo-libre",
+          "tipo": "resolucion",
+          "referenciaNormativa": "RGCirc arts. 20 y 21",
+          "actuacion": "Dar por negativa la detección alcohólica. Permitir continuar la marcha salvo otra infracción, falta de documentación o estado incompatible (fatiga, drogas, etc.).",
+          "baseLegal": "RGCirc artículos 20 y 21; LSV art. 14.",
+          "documentacion": "Anotación de resultado negativo en el control. En accidente, el atestado continúa por los demás extremos."
+        },
+        {
+          "id": "r-sangre",
+          "tipo": "resolucion",
+          "referenciaNormativa": "RGCirc art. 25",
+          "actuacion": "Conducir al centro sanitario. Personal sanitario practica la extracción. Mantener cadena de custodia y solicitud de alcohol y, si hay indicios, otras sustancias. Informar de contraste y de consecuencias de negativa.",
+          "baseLegal": "RGCirc artículo 25; LSV art. 21; CP art. 383 si hay negativa a las pruebas exigidas en el contexto de un delito contra la seguridad vial.",
+          "documentacion": "Diligencia de imposibilidad de aire espirado, oficio sanitario, cadena de custodia, y atestado o boletín."
+        },
+        {
+          "id": "r-informar-sangre",
+          "tipo": "resolucion",
+          "referenciaNormativa": "LSV art. 21; RGCirc art. 25",
+          "actuacion": "Antes de la extracción: informar de forma clara y comprensible de la obligación, del carácter sanitario de la prueba, del contraste y de que la negativa puede constituir infracción muy grave y, en su caso, delito del art. 383 CP. Documentar la información y, acto seguido, practicar la prueba o hacer constar la negativa.",
+          "baseLegal": "LSV artículo 21; RGCirc artículo 25; CP artículo 383.",
+          "documentacion": "Diligencia de información de derechos/obligaciones y de consentimiento o negativa. Testigos agentes."
+        },
+        {
+          "id": "r-negativa",
+          "tipo": "resolucion",
+          "referenciaNormativa": "LSV art. 21; CP art. 383",
+          "actuacion": "Hacer constar la negativa de forma expresa, reiterada y consciente. Valorar si el contexto es administrativo (infracción muy grave LSV, detracción de puntos, inmovilización) o penal (art. 383 CP cuando la obligación se exige en investigación de un delito contra la seguridad vial). No forzar la soplido. Ofrecer de nuevo la prueba y documentar cada rehúse. Inmovilizar el vehículo.",
+          "baseLegal": "LSV artículo 21 (obligación de someterse a pruebas); régimen sancionador LSV (negativa = infracción muy grave); Código Penal artículo 383 (negarse a las pruebas legalmente establecidas cuando se investiga un delito del 379 y concordantes).",
+          "documentacion": "Diligencia de negativa (hora, palabras, testigos, ofertas reiteradas), boletín o atestado, inmovilización, y si es penal, detención y derechos art. 520 LECrim cuando proceda."
+        },
+        {
+          "id": "r-regimen-especifico",
+          "tipo": "resolucion",
+          "referenciaNormativa": "LSV; ordenanzas de movilidad de San Vicente del Raspeig",
+          "actuacion": "Aplicar el régimen del vehículo concreto (ciclo, VMP, ciclomotor). Si la LSV le atribuye la condición de conductor obligado, practicar pruebas como en a2. Si solo hay ordenanza municipal (p. ej. consumo o circulación en determinadas vías), instruir el boletín municipal sin forzar un etilómetro si no hay habilitación estatal.",
+          "baseLegal": "LSV (concepto de conductor y vehículo); RGCirc arts. 20-21 si es conductor obligado; Ordenanzas municipales de tráfico/movilidad de San Vicente del Raspeig para el resto.",
+          "documentacion": "Boletín LSV o boletín de ordenanza, según el título. No mezclar tipos infractores."
+        },
+        {
+          "id": "r-no-obligacion",
+          "tipo": "resolucion",
+          "referenciaNormativa": "RGCirc art. 21; LSV art. 21",
+          "actuacion": "No exigir prueba de alcoholemia. Si hay otra infracción (peatón, consumo en vía, ordenanza de civismo), tramitar esa vía. Si más tarde aparecen indicios de conducción, reabrir el protocolo desde a1.",
+          "baseLegal": "La obligación de someterse a las pruebas recae en el conductor (LSV art. 21 y RGCirc art. 21), no en meros ocupantes o peatones sin indicios de haber conducido.",
+          "documentacion": "Si hubo requerimiento erróneo, nota de cese. Si hay otra infracción, boletín independiente."
+        }
+      ]
+    }
+  ]
+}

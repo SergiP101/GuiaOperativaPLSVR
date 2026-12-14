@@ -1,0 +1,23 @@
+@if (!_fallback)
+{
+    <img src="images/escudo-plsvr.png"
+         alt="Escudo Policía Local San Vicente del Raspeig"
+         class="@CssClase"
+         @onerror="ActivarRespaldo" />
+}
+else
+{
+    <svg class="@CssClase escudo-fallback" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+        <path fill="#FACC15" d="M32 4l22 8v18c0 16-10 28-22 30C20 58 10 46 10 30V12z"/>
+        <path fill="#0A2540" d="M32 10l16 6v14c0 12-7 21-16 23-9-2-16-11-16-23V16z"/>
+        <circle cx="32" cy="30" r="8" fill="#FACC15"/>
+        <path fill="#0A2540" d="M32 24l2.4 4.8 5.3.8-3.8 3.7.9 5.3L32 36.2 27.2 38.6l.9-5.3-3.8-3.7 5.3-.8z"/>
+    </svg>
+}
+
+@code {
+    [Parameter] public string CssClase { get; set; } = "escudo";
+    private bool _fallback;
+
+    private void ActivarRespaldo() => _fallback = true;
+}
